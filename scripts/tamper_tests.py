@@ -72,10 +72,16 @@ def main() -> None:
     record("T2_signed_gt_pos_slope", j_t2["families"]["signed_r2_6_n5_L4"]["slope_exact"]["mid"] > 2.0 * j_t2["families"]["pos_r2_6_n5_L4"]["slope_exact"]["mid"])
     record("T2_counterexample_breaks_largest_target", j_t2["sympy_and_counterexample"]["largest_target_failure_counterexample"]["signed_residual_at_target_4"] == 0.0 and j_t2["sympy_and_counterexample"]["largest_target_failure_counterexample"]["best_signed_residual_with_largest_target_25"] > 0.5)
 
-    # 17-20: Theorem 2 lattice monotonicity & Theorem 3 QCD running invariants
+    # 17-20: Theorem 2 all-positive lattice monotonicity, union MC cross-check & negative-rearrangement double-count check
     lat = j_t2["primitive_integer_lattice_n5_L4"]
     record("T2_lattice_monotone_slope", all(lat[i]["slope_exact"] < lat[i + 1]["slope_exact"] for i in range(len(lat) - 1)))
-    record("T2_lattice_saturates_gt_50pct", lat[-1]["poisson_prob_pdg2025"] > 0.5)
+    record("T2_lattice_saturates_gt_50pct", lat[-1]["poisson_prob_pdg2025"] > 0.5 and lat[-1]["poisson_prob_pdg2025"] < 0.6)
+    record(
+        "T2_lattice_all_positive_dedup_counts",
+        lat[5]["K"] == 6 and lat[5]["total_forms"] == 102 and lat[7]["K"] == 8 and lat[7]["total_forms"] == 241
+        and j_t2["primitive_integer_lattice_containment_proof"]["verified_sympy"] is True
+        and lat[5]["diagnostic_naive_sum_slope_with_neg"] > 1.8 * lat[5]["slope_exact"],
+    )
     # Pure QCD exact invariance above m_b:
     j_t3 = json.loads((_common.DATA_DIR / "results_t3.json").read_text(encoding="utf-8"))
     r_mb = j_t3["results"]["pdg2025"]["common_scales_nf3_at_2GeV"]["mb"]["R_scb2"]
@@ -107,6 +113,16 @@ def main() -> None:
     r_sig26 = l4["s26_25"]["p"] / col["P_union_lin_pdg2025_signed_r2_6"]
     r_sig06 = l4["s06_25"]["p"] / col["P_union_lin_pdg2025_signed_r0_6"]
     record("T2_collinearity_collapse_matches_MC", 0.975 < r_sig26 < 1.00 and 0.975 < r_sig06 < 1.00)
+    lmc = j_t5["lattice_direct_mc_n5_L4"]
+    record(
+        "T2_lattice_mc_confirms_union_and_containment",
+        abs(lmc["6"]["pos25"]["p"] - lat[5]["poisson_prob_pdg2025"]) < 0.03
+        and abs(lmc["8"]["pos25"]["p"] - lat[7]["poisson_prob_pdg2025"]) < 0.05
+        and abs(lmc["6"]["pos26"]["p"] - lat[5]["poisson_prob_pdg2026"]) < 0.03
+        and (lmc["6"]["all25"]["p"] - lmc["6"]["pos25"]["p"]) < 0.005
+        and (lmc["8"]["all25"]["p"] - lmc["8"]["pos25"]["p"]) < 0.005
+        and (lmc["6"]["all26"]["p"] - lmc["6"]["pos26"]["p"]) < 0.005,
+    )
     record("T5_cpp_residuals_machine_tight", j_t5["cross_check_residuals"]["T1"]["S_5_L4_r6_abs_diff"] < 1e-8 and j_t5["cross_check_residuals"]["T3"]["R_mb_abs_diff"] < 1e-11)
 
     j_aud = json.loads((_common.DATA_DIR / "audit_report.json").read_text(encoding="utf-8"))

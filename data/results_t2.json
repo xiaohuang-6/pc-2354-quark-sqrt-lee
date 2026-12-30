@@ -626,78 +626,100 @@
       }
     }
   },
+  "primitive_integer_lattice_containment_proof": {
+    "finite_delta_eta_ge_1": "1/(1+d) - (1-d) = d^2/(1+d) > 0 (strict containment)",
+    "finite_delta_eta_lt_1_sliver": "1/(1-d) - (1+d) = d^2/(1-d) = O(d^2) (tiny boundary sliver when b*t_B << c*t_C)",
+    "linearized_identity": "a*t_A - b*t_B = c*t_C <=> b*t_B + c*t_C = a*t_A with a*t_A > c*t_C",
+    "verified_sympy": true
+  },
   "primitive_integer_lattice_n5_L4": [
     {
       "K": 1,
-      "new_forms": 2,
-      "poisson_prob_pdg2025": 0.004317259688285668,
-      "poisson_prob_pdg2026": 0.0386892423064813,
-      "slope_exact": 12.030590590578322,
-      "total_forms": 2,
-      "total_trials": 60
+      "diagnostic_naive_sum_slope_with_neg": 12.030590590578322,
+      "diagnostic_redundant_neg_forms": 1,
+      "new_forms": 1,
+      "poisson_prob_pdg2025": 0.0021609647831744017,
+      "poisson_prob_pdg2026": 0.019535438309260522,
+      "slope_exact": 6.01529544786486,
+      "total_forms": 1,
+      "total_trials": 30
     },
     {
       "K": 2,
-      "new_forms": 10,
-      "poisson_prob_pdg2025": 0.028001012817890025,
-      "poisson_prob_pdg2026": 0.2281812487793018,
-      "slope_exact": 78.97067346176239,
-      "total_forms": 12,
-      "total_trials": 540
+      "diagnostic_naive_sum_slope_with_neg": 78.9706734617624,
+      "diagnostic_redundant_neg_forms": 7,
+      "new_forms": 4,
+      "poisson_prob_pdg2025": 0.014100749362827347,
+      "poisson_prob_pdg2026": 0.12147466277590846,
+      "slope_exact": 39.48770364859993,
+      "total_forms": 5,
+      "total_trials": 210
     },
     {
       "K": 3,
-      "new_forms": 29,
-      "poisson_prob_pdg2025": 0.0943072231628056,
-      "poisson_prob_pdg2026": 0.5947932090204109,
-      "slope_exact": 275.43337923094145,
-      "total_forms": 41,
-      "total_trials": 2040
+      "diagnostic_naive_sum_slope_with_neg": 275.43337923094145,
+      "diagnostic_redundant_neg_forms": 25,
+      "new_forms": 11,
+      "poisson_prob_pdg2025": 0.04832666728949386,
+      "poisson_prob_pdg2026": 0.36347556130548686,
+      "slope_exact": 137.73303000602772,
+      "total_forms": 16,
+      "total_trials": 750
     },
     {
       "K": 4,
-      "new_forms": 47,
-      "poisson_prob_pdg2025": 0.19296942336329037,
-      "poisson_prob_pdg2026": 0.858466179424041,
-      "slope_exact": 596.1446727859459,
-      "total_forms": 88,
-      "total_trials": 4620
+      "diagnostic_naive_sum_slope_with_neg": 596.1446727859459,
+      "diagnostic_redundant_neg_forms": 55,
+      "new_forms": 17,
+      "poisson_prob_pdg2025": 0.10166874923841984,
+      "poisson_prob_pdg2026": 0.623857230421017,
+      "slope_exact": 298.1266735928712,
+      "total_forms": 33,
+      "total_trials": 1650
     },
     {
       "K": 5,
-      "new_forms": 94,
-      "poisson_prob_pdg2025": 0.3589258058274436,
-      "poisson_prob_pdg2026": 0.9826598663863885,
-      "slope_exact": 1236.2858795950228,
-      "total_forms": 182,
-      "total_trials": 9780
+      "diagnostic_naive_sum_slope_with_neg": 1236.2858795950226,
+      "diagnostic_redundant_neg_forms": 115,
+      "new_forms": 34,
+      "poisson_prob_pdg2025": 0.19936924863396466,
+      "poisson_prob_pdg2026": 0.8683785492248072,
+      "slope_exact": 618.2830327572475,
+      "total_forms": 67,
+      "total_trials": 3450
     },
     {
       "K": 6,
-      "new_forms": 101,
-      "poisson_prob_pdg2025": 0.49986646394193723,
-      "poisson_prob_pdg2026": 0.9981980607732385,
-      "slope_exact": 1926.6273406407227,
-      "total_forms": 283,
-      "total_trials": 15600
+      "diagnostic_naive_sum_slope_with_neg": 1926.6273406407229,
+      "diagnostic_redundant_neg_forms": 181,
+      "new_forms": 35,
+      "poisson_prob_pdg2025": 0.29286932937097354,
+      "poisson_prob_pdg2026": 0.95758933740336,
+      "slope_exact": 963.5909914470847,
+      "total_forms": 102,
+      "total_trials": 5430
     },
     {
       "K": 7,
-      "new_forms": 195,
-      "poisson_prob_pdg2025": 0.6898190402857941,
-      "poisson_prob_pdg2026": 0.9999768975261683,
-      "slope_exact": 3254.976851314545,
-      "total_forms": 478,
-      "total_trials": 26580
+      "diagnostic_naive_sum_slope_with_neg": 3254.976851314545,
+      "diagnostic_redundant_neg_forms": 307,
+      "new_forms": 69,
+      "poisson_prob_pdg2025": 0.4431660251744255,
+      "poisson_prob_pdg2026": 0.995201750086469,
+      "slope_exact": 1628.0124266365667,
+      "total_forms": 171,
+      "total_trials": 9210
     },
     {
       "K": 8,
-      "new_forms": 202,
-      "poisson_prob_pdg2025": 0.8109114043172316,
-      "poisson_prob_pdg2026": 0.9999997468542551,
-      "slope_exact": 4631.211016314231,
-      "total_forms": 680,
-      "total_trials": 38220
+      "diagnostic_naive_sum_slope_with_neg": 4631.211016314236,
+      "diagnostic_redundant_neg_forms": 439,
+      "new_forms": 70,
+      "poisson_prob_pdg2025": 0.5652899112903262,
+      "poisson_prob_pdg2026": 0.99949826678107,
+      "slope_exact": 2316.456724377383,
+      "total_forms": 241,
+      "total_trials": 13170
     }
   ],
   "rivero_eq8_eq9_checks": {
@@ -733,5 +755,5 @@
     "r1_collapse_verified": true,
     "r_negation_involution_verified": true
   },
-  "theorem": "Theorem 2: Sign branches, degenerate r=0,1, negative r, target-order counterexample, O(delta) collinearity collapse, and integer lattice saturation"
+  "theorem": "Theorem 2: Sign branches, degenerate r=0,1, negative r, target-order counterexample, O(delta) collinearity collapse, and all-positive primitive integer lattice saturation"
 }

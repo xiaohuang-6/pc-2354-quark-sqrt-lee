@@ -426,51 +426,83 @@ def fast_slope_for_target_form(n: int, L_val: float, a: int, b: int, c: int, ord
 
 
 def primitive_integer_lattice_curve(n: int, L: flint.arb, K_max: int = 8) -> list[dict]:
-    """Compute exact small-delta slope for ALL primitive target-solved equations
+    """Compute exact small-delta union slope for the primitive ALL-POSITIVE integer lattice
         a*sqrt(A) + b*sqrt(B) = c*sqrt(C)
-    with gcd(|a|,|b|,|c|)=1, 1 <= c <= K, |a|,|b| <= K, a+b>0, no duplicate hyperplane for target C.
+    with a, b, c >= 1, gcd(a, b, c) = 1, max(a, b, c) <= K, canonicalized as a >= b.
+
+    Why negative coefficients MUST NOT be added to the slope:
+      Any equation with one negative coefficient, a*sqrt(A) - b*sqrt(B) = c*sqrt(C)
+      (a, b, c >= 1, gcd = 1, max <= K), rearranges to the all-positive equation
+      b*sqrt(B) + c*sqrt(C) = a*sqrt(A), which ALREADY appears in the all-positive
+      list (with the same gcd and max = K). Because a*sqrt(A) = b*sqrt(B) + c*sqrt(C)
+      > c*sqrt(C), its linearized mass-residual tolerance window
+        |a*sqrt(A) - b*sqrt(B) - c*sqrt(C)| <= (delta/2) * c*sqrt(C)
+      lies strictly inside the all-positive equation's window
+        |b*sqrt(B) + c*sqrt(C) - a*sqrt(A)| <= (delta/2) * a*sqrt(A).
+      At finite delta, for eta = (alpha-beta)/gamma in [sqrt(1-delta), sqrt(1+delta)]
+      with alpha=a*sqrt(A), beta=b*sqrt(B), gamma=c*sqrt(C):
+        - eta >= 1 => 1 - delta < 1/(1+delta) <= ((beta+gamma)/alpha)^2 <= 1;
+        - eta < 1  => 1 <= ((beta+gamma)/alpha)^2 <= 1/(1-delta) = 1 + delta + O(delta^2),
+      leaving only a negligible O(delta^2) sliver when beta << gamma.
+      Therefore adding negative-coefficient slopes double-counts the same hyperplanes.
+    (The naive sum including negative rearrangements is recorded separately as a
+     diagnostic upper-bound comparison only, never as the union probability.)
     """
     L_val = float(L.mid())
     d25 = float(abs(((3 * flint.arb("93.5").sqrt() + flint.arb("1273.0").sqrt()) ** 2) / flint.arb("4183.0") - 1).mid())
     d26 = float(abs(((3 * flint.arb("92.9").sqrt() + flint.arb("1272.9").sqrt()) ** 2) / flint.arb("4186.0") - 1).mid())
-    seen_K = set()
-    cum_slope = 0.0
-    cum_trials = 0
+    seen_pos = set()
+    seen_neg_diag = set()
+    cum_slope_pos = 0.0
+    cum_trials_pos = 0
+    cum_slope_neg_diag = 0.0
     rows = []
     for K in range(1, K_max + 1):
-        new_forms = 0
+        new_pos = 0
         for c in range(1, K + 1):
+            for a in range(1, K + 1):
+                for b in range(1, a + 1):
+                    if max(a, b, c) != K:
+                        continue
+                    if math.gcd(math.gcd(a, b), c) != 1:
+                        continue
+                    key = (a, b, c)
+                    if key in seen_pos:
+                        continue
+                    seen_pos.add(key)
+                    new_pos += 1
+                    is_sym = (a == b)
+                    if is_sym:
+                        cum_trials_pos += n * (n - 1) * (n - 2) // 2
+                    else:
+                        cum_trials_pos += n * (n - 1) * (n - 2)
+                    cum_slope_pos += fast_slope_for_target_form(n, L_val, a, b, c, ordered_AB=(not is_sym))
+            # Track redundant negative-coefficient rearrangements separately for audit/diff only.
             for a in range(-K, K + 1):
                 if a == 0:
                     continue
                 for b in range(-K, a + 1):
-                    if b == 0:
+                    if b == 0 or (a > 0 and b > 0) or (a <= 0 and b <= 0):
                         continue
                     if max(abs(a), abs(b), c) != K:
-                        continue
-                    if a <= 0 and b <= 0:
                         continue
                     if math.gcd(math.gcd(abs(a), abs(b)), c) != 1:
                         continue
                     key = (a, b, c)
-                    if key in seen_K:
+                    if key in seen_neg_diag:
                         continue
-                    seen_K.add(key)
-                    new_forms += 1
-                    is_sym = (a == b)
-                    if is_sym or a == -b:
-                        cum_trials += n * (n - 1) * (n - 2) // 2
-                    else:
-                        cum_trials += n * (n - 1) * (n - 2)
-                    cum_slope += fast_slope_for_target_form(n, L_val, a, b, c, ordered_AB=(not is_sym))
+                    seen_neg_diag.add(key)
+                    cum_slope_neg_diag += fast_slope_for_target_form(n, L_val, a, b, c, ordered_AB=True)
         rows.append({
             "K": K,
-            "new_forms": new_forms,
-            "total_forms": len(seen_K),
-            "total_trials": cum_trials,
-            "slope_exact": cum_slope,
-            "poisson_prob_pdg2025": 1.0 - math.exp(-cum_slope * d25),
-            "poisson_prob_pdg2026": 1.0 - math.exp(-cum_slope * d26),
+            "new_forms": new_pos,
+            "total_forms": len(seen_pos),
+            "total_trials": cum_trials_pos,
+            "slope_exact": cum_slope_pos,
+            "poisson_prob_pdg2025": 1.0 - math.exp(-cum_slope_pos * d25),
+            "poisson_prob_pdg2026": 1.0 - math.exp(-cum_slope_pos * d26),
+            "diagnostic_redundant_neg_forms": len(seen_neg_diag),
+            "diagnostic_naive_sum_slope_with_neg": cum_slope_pos + cum_slope_neg_diag,
         })
     return rows
 
@@ -574,8 +606,17 @@ def main() -> None:
         "note": "Exact O(delta) non-Bonferroni degeneracy: distinct signed ordered trials share projective hyperplanes, so E[K]/delta strictly exceeds P_union/delta even as delta -> 0.",
     }
 
+    # Symbolic check of negative-rearrangement containment for primitive integer lattice:
+    # a*tA - b*tB = c*tC  <=>  b*tB + c*tC = a*tA, with a*tA > c*tC for positive tA, tB, tC, a, b, c.
+    _aa, _bb, _cc, _tA, _tB, _tC, _eta, _del = sp.symbols("aa bb cc tA tB tC eta del", positive=True)
+    assert sp.simplify((_aa * _tA - _bb * _tB - _cc * _tC) - (_aa * _tA - (_bb * _tB + _cc * _tC))) == 0
+    # Window containment for eta >= 1: 1/(1+del) > 1-del <=> del^2/(1+del) > 0
+    assert sp.simplify((1 / (1 + _del) - (1 - _del)) - _del ** 2 / (1 + _del)) == 0
+    # Sliver bound for eta < 1: 1/(1-del) - (1+del) = del^2/(1-del)
+    assert sp.simplify((1 / (1 - _del) - (1 + _del)) - _del ** 2 / (1 - _del)) == 0
+
     out = {
-        "theorem": "Theorem 2: Sign branches, degenerate r=0,1, negative r, target-order counterexample, O(delta) collinearity collapse, and integer lattice saturation",
+        "theorem": "Theorem 2: Sign branches, degenerate r=0,1, negative r, target-order counterexample, O(delta) collinearity collapse, and all-positive primitive integer lattice saturation",
         "sympy_and_counterexample": sym,
         "rivero_eq8_eq9_checks": {
             "pdg2025": {
@@ -597,6 +638,12 @@ def main() -> None:
         "collinearity_collapse_n5_L4": collinearity,
         "families": families,
         "primitive_integer_lattice_n5_L4": lattice,
+        "primitive_integer_lattice_containment_proof": {
+            "linearized_identity": "a*t_A - b*t_B = c*t_C <=> b*t_B + c*t_C = a*t_A with a*t_A > c*t_C",
+            "finite_delta_eta_ge_1": "1/(1+d) - (1-d) = d^2/(1+d) > 0 (strict containment)",
+            "finite_delta_eta_lt_1_sliver": "1/(1-d) - (1+d) = d^2/(1-d) = O(d^2) (tiny boundary sliver when b*t_B << c*t_C)",
+            "verified_sympy": True,
+        },
     }
     _common.write_json(_common.DATA_DIR / "results_t2.json", out)
     print(f"T2 done: diff_t1={diff_t1:.2e}, pos26 S={S_t1:.6f}, signed26 S={families['signed_r2_6_n5_L4']['slope_exact']['mid']:.6f}, "

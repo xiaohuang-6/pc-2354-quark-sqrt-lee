@@ -631,5 +631,102 @@ int main() {
     }
 
     (void)d_mz;
+
+    // 6. Direct Monte Carlo of primitive integer lattice saturation ("at least one equation matches")
+    //    Verifies BOTH all-positive union AND all-signs (including negative-coefficient rearrangements)
+    //    for K = 1..8 on n = 5, L = ln(10^4), PDG 2025 relative errors (separate RNG stream!).
+    {
+        struct LatForm { int a, b, c, K; bool sym; };
+        auto gcd_int = [](int x, int y) {
+            while (y != 0) { int t = x % y; x = y; y = t; }
+            return x;
+        };
+        std::vector<LatForm> forms;
+        for (int K = 1; K <= 8; ++K) {
+            for (int c = 1; c <= K; ++c) {
+                for (int a = 1; a <= K; ++a) {
+                    for (int b = 1; b <= a; ++b) {
+                        if (std::max({a, b, c}) != K) continue;
+                        if (gcd_int(gcd_int(a, b), c) != 1) continue;
+                        forms.push_back({a, b, c, K, a == b});
+                    }
+                }
+            }
+        }
+        const double lo25 = 1.0 - d25, hi25 = 1.0 + d25;
+        const double lo26 = 1.0 - d26, hi26 = 1.0 + d26;
+        const uint64_t N_LAT = 200000ULL;
+        Rng rng_lat(23542027ULL);
+        uint64_t pos25[9]{}, all25[9]{}, pos26[9]{}, all26[9]{};
+        // Precompute the 10 unordered triples (i < j < k) of 5 quarks.
+        int triples[10][3];
+        int nt = 0;
+        for (int i = 0; i < 5; ++i)
+            for (int j = i + 1; j < 5; ++j)
+                for (int k = j + 1; k < 5; ++k) {
+                    triples[nt][0] = i; triples[nt][1] = j; triples[nt][2] = k;
+                    ++nt;
+                }
+        auto check_eq = [](double lhs, double rhs, double lo, double hi) {
+            const double l2 = lhs * lhs;
+            const double r2 = rhs * rhs;
+            return (l2 >= lo * r2) && (l2 <= hi * r2);
+        };
+        double lm[5], sq[5];
+        for (uint64_t draw = 0; draw < N_LAT; ++draw) {
+            for (int i = 0; i < 5; ++i) lm[i] = L4 * rng_lat.uniform();
+            std::sort(lm, lm + 5);
+            for (int i = 0; i < 5; ++i) sq[i] = std::exp(0.5 * (lm[i] + s25[i] * rng_lat.normal()));
+            int min_pos25 = 9, min_all25 = 9, min_pos26 = 9, min_all26 = 9;
+            for (const auto& f : forms) {
+                const int Kf = f.K;
+                if (Kf >= min_pos25 && Kf >= min_all25 && Kf >= min_pos26 && Kf >= min_all26) break;
+                const double a = f.a, b = f.b, c = f.c;
+                for (int tr = 0; tr < 10; ++tr) {
+                    const double t0 = sq[triples[tr][0]];
+                    const double t1 = sq[triples[tr][1]];
+                    const double t2 = sq[triples[tr][2]];
+                    // Test all 3 choices of RHS quark z in {0, 1, 2} and ordered inputs (x, y) (or x<y if sym).
+                    const double tx[6] = {t0, t1, t0, t2, t1, t2};
+                    const double ty[6] = {t1, t0, t2, t0, t2, t1};
+                    const double tz[6] = {t2, t2, t1, t1, t0, t0};
+                    const int step = f.sym ? 2 : 1;
+                    for (int p = 0; p < 6; p += step) {
+                        const double x = tx[p], y = ty[p], z = tz[p];
+                        const double ax = a * x, by = b * y, cz = c * z;
+                        const double lin = ax + by;
+                        // All-positive equation: a*x + b*y = c*z
+                        if (Kf < min_pos25 && check_eq(lin, cz, lo25, hi25)) { min_pos25 = Kf; if (Kf < min_all25) min_all25 = Kf; }
+                        if (Kf < min_pos26 && check_eq(lin, cz, lo26, hi26)) { min_pos26 = Kf; if (Kf < min_all26) min_all26 = Kf; }
+                        // Negative-coefficient rearrangements: c*z - b*y = a*x and c*z - a*x = b*y
+                        if (Kf < min_all25) {
+                            if ((cz > by && check_eq(cz - by, ax, lo25, hi25)) ||
+                                (cz > ax && check_eq(cz - ax, by, lo25, hi25))) {
+                                min_all25 = Kf;
+                            }
+                        }
+                        if (Kf < min_all26) {
+                            if ((cz > by && check_eq(cz - by, ax, lo26, hi26)) ||
+                                (cz > ax && check_eq(cz - ax, by, lo26, hi26))) {
+                                min_all26 = Kf;
+                            }
+                        }
+                    }
+                }
+            }
+            for (int K = min_pos25; K <= 8; ++K) pos25[K]++;
+            for (int K = min_all25; K <= 8; ++K) all25[K]++;
+            for (int K = min_pos26; K <= 8; ++K) pos26[K]++;
+            for (int K = min_all26; K <= 8; ++K) all26[K]++;
+        }
+        for (int K = 1; K <= 8; ++K) {
+            const double invN = 1.0 / static_cast<double>(N_LAT);
+            std::cout << "LAT K=" << K << " n=" << N_LAT
+                      << " pos25=" << pos25[K] * invN
+                      << " all25=" << all25[K] * invN
+                      << " pos26=" << pos26[K] * invN
+                      << " all26=" << all26[K] * invN << "\n";
+        }
+    }
     return 0;
 }

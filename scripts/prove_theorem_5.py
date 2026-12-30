@@ -53,6 +53,7 @@ def main() -> None:
     raw = run_cpp_crosscheck()
     cpp_t1 = cpp_t2 = cpp_t3 = cpp_t4 = None
     mc = {}
+    lat_mc = {}
     for line in raw.strip().splitlines():
         parts = line.split()
         if parts[0] == "T1":
@@ -63,6 +64,15 @@ def main() -> None:
             cpp_t3 = parse_kv(parts[1:])
         elif parts[0] == "T4":
             cpp_t4 = parse_kv(parts[1:])
+        elif parts[0] == "LAT":
+            kv = parse_kv(parts[1:])
+            K = kv.pop("K")
+            n = kv.pop("n")
+            lat_mc[str(K)] = {
+                "K": K,
+                "n": n,
+                **{k: {"p": p, "wilson95": wilson_95(p, n)} for k, p in kv.items()},
+            }
         elif parts[0] == "MC":
             name = parts[1]
             kv = parse_kv(parts[2:])
@@ -152,6 +162,7 @@ def main() -> None:
         "vs_prior_7113": vs_7113,
         "vs_t2_linear_slopes_L4_pdg25": vs_t2_slopes,
         "mc_priors": mc,
+        "lattice_direct_mc_n5_L4": lat_mc,
         "summary_pdg25_pos_r2_6": {
             "min_all": min(p25_all.items(), key=lambda kv: kv[1]),
             "max_all": max(p25_all.items(), key=lambda kv: kv[1]),
@@ -166,6 +177,9 @@ def main() -> None:
     print(f"  CC: T1_S={cc['T1']['S_5_L4_r6_abs_diff']:.2e}, T1_EK={cc['T1']['EK_25_abs_diff']:.2e}, T3_Rmb={cc['T3']['R_mb_abs_diff']:.2e}, T4_z25={cc['T4']['z25_abs_diff']:.2e}")
     print(f"  L4 PDG25: pos26={mc_l4['p26_25']['p']*100:.4f}% (z={vs_7113['pdg25_z_diff']:+.2f} vs #7113), pos16={mc_l4['p16_25']['p']*100:.4f}%, sig26={mc_l4['s26_25']['p']*100:.4f}%, sig06={mc_l4['s06_25']['p']*100:.4f}%, pull25={mc_l4['pull25']['p']*100:.4f}%")
     print(f"  L4 PDG26: pos26={mc_l4_26['p26_26']['p']*100:.4f}% (z={vs_7113['pdg26_z_diff']:+.2f} vs #7113), sig26={mc_l4_26['s26_26']['p']*100:.4f}%, pull26={mc_l4['pull26']['p']*100:.4f}%")
+    if lat_mc:
+        print(f"  LAT MC K=6: pos25={lat_mc['6']['pos25']['p']*100:.3f}% all25={lat_mc['6']['all25']['p']*100:.3f}% pos26={lat_mc['6']['pos26']['p']*100:.3f}% all26={lat_mc['6']['all26']['p']*100:.3f}%")
+        print(f"  LAT MC K=8: pos25={lat_mc['8']['pos25']['p']*100:.3f}% all25={lat_mc['8']['all25']['p']*100:.3f}% pos26={lat_mc['8']['pos26']['p']*100:.3f}% all26={lat_mc['8']['all26']['p']*100:.3f}%")
 
 
 if __name__ == "__main__":

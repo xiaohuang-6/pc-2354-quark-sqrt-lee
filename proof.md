@@ -105,10 +105,28 @@ Resulting true small-$\delta$ union slopes at $n = 5, L = \ln 10^4$ match our 2M
 
 *(For PDG 2026, `signed [2, 6]` reaches `19.06%` and `signed [0, 6]` reaches `21.66%` in C++17 MC. Complete table including `r_max = 10` and `n = 6` appears in `data/results_t2.json`.)*
 
-### 2.3 Primitive Integer Lattice Saturation
+### 2.3 Primitive Integer Lattice Saturation (All-Positive Union vs Direct MC)
 
-For $a\sqrt{m_A} + b\sqrt{m_B} = c\sqrt{m_C}$ ($\gcd(|a|,|b|,c)=1$, $\max(|a|,|b|,c) \le K$, $a,b \neq 0$, $a+b>0$, $n=5, L=\ln 10^4$), Poisson saturation $1 - e^{-S\delta}$ reaches:
-`K=1: 0.43%` (`2` forms), `K=2: 2.80%` (`12`), `K=3: 9.43%` (`41`), `K=4: 19.30%` (`88`), `K=5: 35.89%` (`182`), **`K=6: 49.99%` (`283` forms)**, `K=7: 68.98%` (`478`), **`K=8: 81.09%` (`680` forms)** for PDG 2025 (and `99.82%` already at `K=6` for PDG 2026).
+*(Revision after `#14607` review `#issuecomment-8213743546`: negative-coefficient equations must not be summed into the lattice slope.)*
+
+Every primitive equation with one negative coefficient, $a\sqrt{m_A} - b\sqrt{m_B} = c\sqrt{m_C}$ ($a,b,c \ge 1$, $\gcd(a,b,c)=1$, $\max(a,b,c) \le K$), rearranges to the all-positive equation $b\sqrt{m_B} + c\sqrt{m_C} = a\sqrt{m_A}$, which already lies in the all-positive list with the same $\gcd$ and maximum coefficient. Writing $\alpha = a\sqrt{m_A}$, $\beta = b\sqrt{m_B}$, $\gamma = c\sqrt{m_C}$, we have $\alpha = \beta + \gamma > \gamma$, so the linearized mass-residual tolerance window $|\alpha - \beta - \gamma| \le \frac{\delta}{2}\gamma$ lies strictly inside the all-positive window $|\beta + \gamma - \alpha| \le \frac{\delta}{2}\alpha$. At finite $\delta$ with $\eta = (\alpha-\beta)/\gamma \in [\sqrt{1-\delta}, \sqrt{1+\delta}]$:
+- for $\eta \ge 1$, $1 - \delta < \frac{1}{1+\delta} \le \left(\frac{\beta+\gamma}{\alpha}\right)^2 \le 1$ (exact containment, SymPy-verified residual $\delta^2/(1+\delta) > 0$);
+- for $\eta < 1$, $1 \le \left(\frac{\beta+\gamma}{\alpha}\right)^2 \le \frac{1}{1-\delta} = 1 + \delta + \frac{\delta^2}{1-\delta}$, leaving only a negligible $O(\delta^2)$ sliver when $\beta \ll \gamma$.
+
+Counting only the canonical **all-positive** primitive 3-quark forms ($1 \le b \le a \le K$, $1 \le c \le K$, $\gcd(a,b,c)=1$; `30` trials when $a=b$, `60` when $a>b$, $n=5, L=\ln 10^4$) and cross-checking against a direct `200,000`-spectrum ISO C++17 Monte Carlo (`src/crosscheck.cpp`, `seed = 23542027`) that tests *"at least one equation matches"* both with all-positive forms only (`MC pos`) and with all negative-coefficient rearrangements included (`MC all`):
+
+| $K$ | Pos. forms | Trials | $S_{\mathrm{pos}}$ | Poisson PDG25 | MC `pos25` | MC `all25` | Poisson PDG26 | MC `pos26` | MC `all26` |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `1` | `1` | `30` | `6.02` | `0.22%` | `0.198%` | `0.198%` | `1.95%` | `1.888%` | `1.888%` |
+| `2` | `5` | `210` | `39.49` | `1.41%` | `1.364%` | `1.364%` | `12.15%` | `12.052%` | `12.052%` |
+| `3` | `16` | `750` | `137.73` | `4.83%` | `4.784%` | `4.784%` | `36.35%` | `36.096%` | `36.096%` |
+| `4` | `33` | `1,650` | `298.13` | `10.17%` | `10.071%` | `10.071%` | `62.39%` | `61.532%` | `61.532%` |
+| `5` | `67` | `3,450` | `618.28` | `19.94%` | `19.910%` | `19.910%` | `86.84%` | `85.133%` | `85.133%` |
+| `6` | `102` | `5,430` | `963.59` | **`29.29%`** | **`29.090%`** | **`29.090%`** | **`95.76%`** | **`94.351%`** | **`94.351%`** |
+| `7` | `171` | `9,210` | `1,628.01` | `44.32%` | `43.840%` | `43.840%` | `99.52%` | `98.888%` | `98.888%` |
+| `8` | `241` | `13,170` | `2,316.46` | **`56.53%`** | **`55.850%`** | **`55.850%`** | `99.95%` | `99.717%` | `99.717%` |
+
+*(Across all `200,000` spectra and every $K \in [1, 8]$, `MC pos` and `MC all` agree identically with `0` excess hits. The small `0.2–0.7%` / `0.2–1.7%` gap between Poisson and direct MC reflects finite-5-quark correlation across hyperplanes. The prior erroneous sum including negative rearrangements — `S = 1926.63` (`50.0%` / `99.82%`) at `K=6` and `S = 4631.21` (`81.1%`) at `K=8` — is retained in `data/results_t2.json` only under `diagnostic_naive_sum_slope_with_neg`.)*
 
 ---
 
