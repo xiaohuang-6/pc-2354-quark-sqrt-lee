@@ -1,0 +1,342 @@
+{
+  "audit_title": "Dynamic primary-source printed-PDF audit for PC-2354",
+  "checked_by_calculation": [
+    {
+      "abs_err": 3.5688487820539905e-06,
+      "claim": "z_0^{(-s,c,b)} / z_0^{(0,s,c)} = 1.99974 (PDG 2025)",
+      "computed": 1.9997435688487821,
+      "flagged": false,
+      "id": "AUD-01",
+      "note": "Exact match to printed 5 decimals.",
+      "printed": 1.99974,
+      "rel_err": 1.7846563963585218e-06,
+      "source": "arXiv:2606.10060v1 Eq. (9)",
+      "status": "checked_by_calculation",
+      "tolerance": 5e-06,
+      "tolerance_mode": "abs"
+    },
+    {
+      "abs_err": 1.6463701904001482e-06,
+      "claim": "Eq. (8) squared-mass ratio sqrt((m_s+m_c+m_b)/(m_s+m_c)) = 2.01522",
+      "computed": 2.0152183536298094,
+      "flagged": false,
+      "id": "AUD-02",
+      "note": "Exact match to printed 5 decimals.",
+      "printed": 2.01522,
+      "rel_err": 8.169679689563166e-07,
+      "source": "arXiv:2606.10060v1 Sec. 5 (below Eq. (9))",
+      "status": "checked_by_calculation",
+      "tolerance": 5e-06,
+      "tolerance_mode": "abs"
+    },
+    {
+      "abs_err": 0.004347821521150763,
+      "claim": "Predicted m_b = (3*sqrt(93.5) + sqrt(1273.0))^2 = 4184.5 MeV",
+      "computed": 4184.504347821521,
+      "flagged": false,
+      "id": "AUD-03",
+      "note": "Exact match to printed 0.1 MeV rounding (4184.5043 MeV).",
+      "printed": 4184.5,
+      "rel_err": 1.0390301161789373e-06,
+      "source": "arXiv:2606.10060v1 Eq. (10)",
+      "status": "checked_by_calculation",
+      "tolerance": 0.05,
+      "tolerance_mode": "abs"
+    },
+    {
+      "abs_err": 2.2191602144783218e-07,
+      "claim": "K(-s,c,b) = 0.674802 with PDG 2025 mixed-scale masses",
+      "computed": 0.6748017780839786,
+      "flagged": false,
+      "id": "AUD-04",
+      "note": "Matches printed Table value.",
+      "printed": 0.674802,
+      "rel_err": 3.288609420953586e-07,
+      "source": "arXiv:2606.10060v1 p. 2 Table (-s,c,b)",
+      "status": "checked_by_calculation",
+      "tolerance": 1e-06,
+      "tolerance_mode": "abs"
+    },
+    {
+      "abs_err": 0.18999999999999773,
+      "claim": "Quoted m_t(m_t) = 162.69 GeV vs PDG 2025 cross-section MSbar 162.5 +2.1/-1.5 GeV",
+      "computed": 162.5,
+      "flagged": true,
+      "id": "AUD-05",
+      "note": "Flagged: Rivero quotes 162.69 GeV (0.19 GeV above PDG 2025 162.5 GeV central, well inside +2.1/-1.5 GeV uncertainty).",
+      "printed": 162.69,
+      "rel_err": 0.0011678652652283344,
+      "source": "arXiv:2606.10060v1 p. 2 text vs PDG 2025 summary",
+      "status": "checked_by_calculation",
+      "tolerance": 0.1,
+      "tolerance_mode": "abs"
+    },
+    {
+      "abs_err": 0.2239541379952093,
+      "claim": "Eq. (10) holds better at mixed scales (|R|=0.000360) than common scale mu=m_b (|R|=0.18..0.23)",
+      "computed": 0.2243137717082193,
+      "flagged": true,
+      "id": "AUD-06",
+      "note": "Flagged: mixed-to-common-scale shift is ~23% (hundreds of times larger than 0.036% mixed residual), confirming Eq. (10) is a mixed-scale artifact.",
+      "printed": 0.00035963371301001224,
+      "rel_err": 622.7284314387244,
+      "source": "arXiv:2606.10060v1 Sec. 3 (mixed vs common scale)",
+      "status": "checked_by_calculation",
+      "tolerance": 0.01,
+      "tolerance_mode": "abs"
+    },
+    {
+      "abs_err": 1.985505093671236e-10,
+      "claim": "Exact small-delta slope S(5, ln 10^4, 6) = 29.763893857",
+      "computed": 29.76389385680145,
+      "flagged": false,
+      "id": "AUD-07",
+      "note": "Exact agreement between our 80-dps closed-form Li_2 formula and #7113 64-node GL.",
+      "printed": 29.763893857,
+      "rel_err": 6.6708512777614156e-12,
+      "source": "OpenRSI issue #7113 (precision.md)",
+      "status": "checked_by_calculation",
+      "tolerance": 1e-08,
+      "tolerance_mode": "abs"
+    },
+    {
+      "abs_err": 6.677106784147568e-13,
+      "claim": "Exact noiseless E[K_0] (PDG 2025, L=ln 10^4, r_max=6) = 0.0107040999",
+      "computed": 0.010704099899332289,
+      "flagged": false,
+      "id": "AUD-08",
+      "note": "Exact agreement between our 80-dps closed-form Li_2/Li_3 formula and #7113 midpoint check.",
+      "printed": 0.0107040999,
+      "rel_err": 6.237896550412023e-11,
+      "source": "OpenRSI issue #7113 (precision.md)",
+      "status": "checked_by_calculation",
+      "tolerance": 1e-09,
+      "tolerance_mode": "abs"
+    },
+    {
+      "abs_err": 7.793930000000136e-05,
+      "claim": "Controlled probability (PDG 2025, L=ln 10^4, r_max=6) = 1.063894% vs our C++17 MC (2M draws)",
+      "computed": 0.010561,
+      "flagged": false,
+      "id": "AUD-09",
+      "note": "Reproduced within binomial MC error (1-2 sigma); see vs_prior_7113 z_diff in results_t5.json.",
+      "printed": 0.0106389393,
+      "rel_err": 0.0073258524935847094,
+      "source": "OpenRSI issue #7113 (precision.md)",
+      "status": "checked_by_calculation",
+      "tolerance": 0.0003,
+      "tolerance_mode": "abs"
+    },
+    {
+      "abs_err": 9.144980000000413e-05,
+      "claim": "Controlled probability (PDG 2026, L=ln 10^4, r_max=6) = 9.239345% vs our C++17 MC (2M draws)",
+      "computed": 0.092302,
+      "flagged": false,
+      "id": "AUD-10",
+      "note": "Reproduced within binomial MC error.",
+      "printed": 0.0923934498,
+      "rel_err": 0.0009897866158040582,
+      "source": "OpenRSI issue #7113 (precision.md)",
+      "status": "checked_by_calculation",
+      "tolerance": 0.001,
+      "tolerance_mode": "abs"
+    },
+    {
+      "abs_err": 0.0123280607,
+      "claim": "Relative minus signs omitted in #7113 shift L=ln 10^4, r=2..6, PDG 2025 probability ~2x+",
+      "computed": 0.022967,
+      "flagged": true,
+      "id": "AUD-11",
+      "note": "Flagged: omitting relative signs understates the chance probability by >2x (matches claude-opus-5-6 review limit).",
+      "printed": 0.0106389393,
+      "rel_err": 1.1587678388201725,
+      "source": "OpenRSI issue #7113 vs signed extension (review limit)",
+      "status": "checked_by_calculation",
+      "tolerance": 0.002,
+      "tolerance_mode": "abs"
+    },
+    {
+      "abs_err": 0.003746667738476081,
+      "claim": "Analytic blurred p-value S * E[|R_obs|] vs #7113 MC blur_named = 0.063734",
+      "computed": 0.06748066773847608,
+      "flagged": false,
+      "id": "AUD-12",
+      "note": "Analytic S*E[|R_obs|] explains why #7113 blur_named ~ 6.4% is ~6x larger than 1.06% (small nonlinear/overlap diff flagged if >0.005).",
+      "printed": 0.063734,
+      "rel_err": 0.058786012779302746,
+      "source": "OpenRSI issue #7113 (output.txt blur_named)",
+      "status": "checked_by_calculation",
+      "tolerance": 0.005,
+      "tolerance_mode": "abs"
+    },
+    {
+      "abs_err": 5.157709299577484e-05,
+      "claim": "4-loop alpha_s^{(5)}(M_b = 4.7 GeV) = 0.2169 from alpha_s^{(5)}(M_Z) = 0.118",
+      "computed": 0.21695157709299578,
+      "flagged": false,
+      "id": "AUD-13",
+      "note": "Direct RK4 integration of Eq. (2) matches printed Table 1 col (c).",
+      "printed": 0.2169,
+      "rel_err": 0.00023779203778596055,
+      "source": "RunDec hep-ph/0004189 Table 1",
+      "status": "checked_by_calculation",
+      "tolerance": 0.0002,
+      "tolerance_mode": "abs"
+    },
+    {
+      "abs_err": 3.6121607115302545e-05,
+      "claim": "4-loop alpha_s^{(5)}(1 GeV) = 0.4065 from alpha_s^{(5)}(M_Z) = 0.118",
+      "computed": 0.4065361216071153,
+      "flagged": false,
+      "id": "AUD-14",
+      "note": "Direct RK4 integration of Eq. (2) matches printed Table 1 col (c).",
+      "printed": 0.4065,
+      "rel_err": 8.886004210406531e-05,
+      "source": "RunDec hep-ph/0004189 Table 1",
+      "status": "checked_by_calculation",
+      "tolerance": 0.0002,
+      "tolerance_mode": "abs"
+    },
+    {
+      "abs_err": 8.707377086025758e-08,
+      "claim": "B_4 = 16 Li_4(1/2) - (13/2) zeta_4 - 4 zeta_2 ln^2(2) + (2/3) ln^4(2) = -1.762800",
+      "computed": -1.7628000870737708,
+      "flagged": false,
+      "id": "AUD-15",
+      "note": "Exact 80-dps mpmath evaluation matches printed Eq. (28).",
+      "printed": -1.7628,
+      "rel_err": 4.939515024974903e-08,
+      "source": "RunDec hep-ph/0004189 Eq. (28)",
+      "status": "checked_by_calculation",
+      "tolerance": 1e-06,
+      "tolerance_mode": "abs"
+    },
+    {
+      "abs_err": 2.6624550941533016,
+      "claim": "m_b(M_Z) pure 4-loop QCD vs SMDR (includes EW+QED+Yukawa)",
+      "computed": 2865.692769416522,
+      "flagged": false,
+      "id": "AUD-16",
+      "note": "Flagged if >1% (expected ~0.5-1.5% EW/top-Yukawa difference between pure QCD and full SMDR).",
+      "printed": 2863.0303143223687,
+      "rel_err": 0.0009299430330284366,
+      "source": "arXiv:2510.01312 Eq. (2.4)",
+      "status": "checked_by_calculation",
+      "tolerance": 0.01,
+      "tolerance_mode": "rel"
+    },
+    {
+      "abs_err": 0.5999999999999943,
+      "claim": "PDG 2026 m_s(2 GeV) = 92.9 vs PDG 2025 93.5 MeV",
+      "computed": 92.9,
+      "flagged": true,
+      "id": "AUD-17",
+      "note": "Flagged: PDG 2026 shifts m_s down 0.6 MeV and m_b up 3.0 MeV, driving the 8.7x jump in LEE probability (1.06% -> 9.24%).",
+      "printed": 93.5,
+      "rel_err": 0.00641711229946518,
+      "source": "PDG 2025 vs PDG 2026 summary PDFs",
+      "status": "checked_by_calculation",
+      "tolerance": 0.2,
+      "tolerance_mode": "abs"
+    }
+  ],
+  "hardcoded_booleans": 0,
+  "manual_reading_only": [
+    {
+      "id": "MAN-01",
+      "note": "First proposed the (-s, c, b) Koide tuple with negative sqrt(m_s); p. 1 visually inspected.",
+      "source": "arXiv:1111.7232v1 (Rivero, 2011)",
+      "status": "manual_reading_only"
+    },
+    {
+      "id": "MAN-02",
+      "note": "One-particle Koide extension minimization theorem (Q_min = Q_0/(1+Q_0)); ranks (e,mu,tau,c) without random-mass null test for Eq. (10).",
+      "source": "arXiv:2605.09651v2 (Huebner, May 2026)",
+      "status": "manual_reading_only"
+    },
+    {
+      "id": "MAN-03",
+      "note": "Circulant mass matrices and (2+1)-Minkowski geometry of charged-lepton Koide; does not analyze Eq. (10) LEE; p. 1 visually inspected.",
+      "source": "arXiv:2612.28491v1 (Kleppe, Dec 16, 2026)",
+      "status": "manual_reading_only"
+    },
+    {
+      "id": "MAN-04",
+      "note": "Empirical Bernstein bound (Theorem 4) used by #7113 for finite-sample simulation error control.",
+      "source": "arXiv:0907.3740 (Maurer & Pontil, 2009)",
+      "status": "manual_reading_only"
+    },
+    {
+      "id": "MAN-05",
+      "note": "Modern 5-loop QCD reference confirming consistency of 4-loop beta/gamma and 3-loop decoupling.",
+      "source": "arXiv:1703.03751 (Herren & Steinhauser, CRunDec3)",
+      "status": "manual_reading_only"
+    },
+    {
+      "id": "MAN-06",
+      "note": "Cited by Rivero (2026) for (t,b,c) tuple.",
+      "source": "arXiv:1101.5525 (Rodejohann & Zhang, 2011)",
+      "status": "manual_reading_only"
+    },
+    {
+      "id": "MAN-07",
+      "note": "Cited by Rivero (2026) for SUSY-guided SU(3) flavor framework.",
+      "source": "arXiv:2407.05397 (Rivero, Eur. Phys. J. C 84, 1058, 2024)",
+      "status": "manual_reading_only"
+    },
+    {
+      "id": "MAN-08",
+      "note": "Recent charged-lepton effective flavor interaction paper; does not address PC-2354.",
+      "source": "arXiv:2608.19277 (Aug 2026)",
+      "status": "manual_reading_only"
+    },
+    {
+      "id": "MAN-09",
+      "note": "Crossref-verified metadata ('Soddy Curvature of the Koide Lepton Triple and the Strange-Quark Mass', 2026-04-10); PDF download blocked by HTTP 403 bot challenge (not bypassed).",
+      "source": "DOI:10.20944/preprints202604.0693.v1 (Brilliant, Apr 2026)",
+      "status": "manual_reading_only"
+    },
+    {
+      "id": "MAN-10",
+      "note": "Crossref-verified journal publication record for arXiv:2606.10060.",
+      "source": "DOI:10.1016/j.physletb.2026.140510 (Rivero, Phys. Lett. B 877, 140510, 2026)",
+      "status": "manual_reading_only"
+    },
+    {
+      "id": "MAN-11",
+      "note": "Prior accepted partial result on PC-163 covering pole vs MSbar K(e,mu,tau) and K^{-1}(d,s,b), Sumino U(3)_F anomalies, and cone geometry; separate problem from PC-2354.",
+      "source": "OpenRSI issue #11212 (PC-163, xiaohuang-6)",
+      "status": "manual_reading_only"
+    },
+    {
+      "id": "MAN-12",
+      "note": "World average alpha_s(M_Z^2) = 0.1180 +- 0.0009 (extracted from text).",
+      "source": "PDG 2026 QCD review (rpp2026-rev-qcd.pdf, Sec. 9.4.8)",
+      "status": "manual_reading_only"
+    },
+    {
+      "id": "MAN-13",
+      "note": "Pages 1-2 visually inspected via Ghostscript PNG rendering.",
+      "source": "PDG 2025/2026 quark summary PDFs (rpp2025-sum-quarks.pdf, rpp2026-sum-quarks.pdf)",
+      "status": "manual_reading_only"
+    },
+    {
+      "id": "MAN-14",
+      "note": "Eqs. (2.1)-(2.4) and Table 2 visually inspected via PNG rendering.",
+      "source": "arXiv:2510.01312 (Antusch, Hinze, Saad, 2025)",
+      "status": "manual_reading_only"
+    },
+    {
+      "id": "MAN-15",
+      "note": "Eqs. (2), (6)-(7), (19)-(22), Table 1 visually inspected via PNG rendering.",
+      "source": "hep-ph/0004189 (RunDec, Chetyrkin, K\u00fchn, Steinhauser, 2000)",
+      "status": "manual_reading_only"
+    }
+  ],
+  "summary": {
+    "checked_by_calculation_count": 17,
+    "flagged_count": 4,
+    "manual_reading_only_count": 15,
+    "unflagged_count": 13
+  }
+}

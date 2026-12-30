@@ -1,0 +1,354 @@
+{
+  "editions": {
+    "2022": {
+      "bayes_L4_diag": {
+        "BF10_lee_adjusted_approx": 0.8733557176711326,
+        "BF10_named_scb2": 49.49077526621833,
+        "E_abs_R_obs": 0.02449058662756856,
+        "effective_trial_factor_scb2": 56.66737420370834,
+        "lik_at_0": 12.997233439997123,
+        "ln_BF10_lee_adjusted_approx": -0.13541234030242644,
+        "ln_BF10_named_scb2": 3.9017862939495713,
+        "note": "BF10_lee_adjusted_approx = lik(0)/((1/2)*S(n,L,r_max)); exact ratio between BF10_named and BF10_lee is the effective trial factor S_family / (2*p0_scb2).",
+        "p0_scb2_at_0": 0.2626193138030885,
+        "p0_union_at_0": 14.881946928400724,
+        "p_blur_analytic_S_times_E_abs_R": 0.7289352208737516
+      },
+      "named_two_sided_pval": 0.9816937163350351,
+      "scan_pos_r2_10_diag": {
+        "best_by_abs_R": {
+          "R_m": -0.000703866289044619,
+          "pull_ln": -0.022945537422071328,
+          "sigma_ln": 0.03068632066745373,
+          "tuple": "3*sqrt(s)+(1)*sqrt(c)=sqrt(b) [r=2]"
+        },
+        "best_by_abs_pull_ln": {
+          "R_m": -0.0011929273000045315,
+          "pull_ln": -0.013427350612177012,
+          "sigma_ln": 0.08889612244693915,
+          "tuple": "11*sqrt(u)+(9)*sqrt(d)=sqrt(c) [r=10]"
+        }
+      },
+      "scan_pos_r2_6_diag": {
+        "best_by_abs_R": {
+          "R_m": -0.000703866289044619,
+          "pull_ln": -0.022945537422071328,
+          "sigma_ln": 0.03068632066745373,
+          "tuple": "3*sqrt(s)+(1)*sqrt(c)=sqrt(b) [r=2]"
+        },
+        "best_by_abs_pull_ln": {
+          "R_m": -0.000703866289044619,
+          "pull_ln": -0.022945537422071328,
+          "sigma_ln": 0.03068632066745373,
+          "tuple": "3*sqrt(s)+(1)*sqrt(c)=sqrt(b) [r=2]"
+        }
+      },
+      "scan_signed_r2_6_diag": {
+        "best_by_abs_R": {
+          "R_m": -0.000703866289044619,
+          "pull_ln": -0.022945537422071328,
+          "sigma_ln": 0.03068632066745373,
+          "tuple": "3*sqrt(s)+(1)*sqrt(c)=sqrt(b) [r=2]"
+        },
+        "best_by_abs_pull_ln": {
+          "R_m": -0.000703866289044619,
+          "pull_ln": -0.022945537422071328,
+          "sigma_ln": 0.03068632066745373,
+          "tuple": "3*sqrt(s)+(1)*sqrt(c)=sqrt(b) [r=2]"
+        }
+      },
+      "scb2_diag": {
+        "R_ln": -0.0007041141192207404,
+        "R_m": -0.000703866289044619,
+        "R_sqrt": -0.00035199509479566515,
+        "R_sym": -0.0007041141337658494,
+        "abs_R_m": 0.000703866289044619,
+        "abs_pull_R_ln": 0.022945537422071328,
+        "pred_mev": 4177.057838911794,
+        "pull_R_ln": -0.022945537422071328,
+        "pull_R_m": -0.022953617456818225,
+        "sigma_R_ln": 0.03068632066745373,
+        "sigma_R_m": 0.0306647216008011,
+        "valid": true
+      },
+      "source": "PDG 2022 inputs quoted in Antusch, Hinze, Saad (arXiv:2510.01312, Eq. (2.1))"
+    },
+    "2025": {
+      "bayes_L4_diag": {
+        "BF10_lee_adjusted_approx": 9.433692272304036,
+        "BF10_named_scb2": 534.5825701172845,
+        "E_abs_R_obs": 0.0022671989109736674,
+        "effective_trial_factor_scb2": 56.66737420370834,
+        "lik_at_0": 140.3917077352927,
+        "ln_BF10_lee_adjusted_approx": 2.2442875653247625,
+        "ln_BF10_named_scb2": 6.28148619957676,
+        "note": "BF10_lee_adjusted_approx = lik(0)/((1/2)*S(n,L,r_max)); exact ratio between BF10_named and BF10_lee is the effective trial factor S_family / (2*p0_scb2).",
+        "p0_scb2_at_0": 0.2626193138030885,
+        "p0_union_at_0": 14.881946928400724,
+        "p_blur_analytic_S_times_E_abs_R": 0.06748066773847608
+      },
+      "bayes_L6_diag": {
+        "BF10_lee_adjusted_approx": 10.176744121931776,
+        "BF10_named_scb2": 552.7787988164362,
+        "E_abs_R_obs": 0.0022671989109736674,
+        "effective_trial_factor_scb2": 54.317843918778436,
+        "lik_at_0": 140.3917077352927,
+        "ln_BF10_lee_adjusted_approx": 2.3201051291140864,
+        "ln_BF10_named_scb2": 6.314957919359879,
+        "note": "BF10_lee_adjusted_approx = lik(0)/((1/2)*S(n,L,r_max)); exact ratio between BF10_named and BF10_lee is the effective trial factor S_family / (2*p0_scb2).",
+        "p0_scb2_at_0": 0.253974479549302,
+        "p0_union_at_0": 13.795346139511974,
+        "p_blur_analytic_S_times_E_abs_R": 0.06255358748801267
+      },
+      "correlation_info": {
+        "note": "Ratio-implied correlations from PDG CL=90% m_u/m_d and m_s/((m_u+m_d)/2); diagnostic sensitivity check alongside independent diagonal covariance.",
+        "raw_cov_psd": false,
+        "rho_s_mud_raw": 1.285474817629341,
+        "rho_s_mud_used": 0.95,
+        "rho_ud_raw": -0.6229078282050217,
+        "rho_ud_used": -0.6229078282050217,
+        "sig_ln_1sigma": {
+          "b": 0.0010173788757130208,
+          "c": 0.002196854156121412,
+          "d": 0.009054341502252353,
+          "s": 0.005201706218633114,
+          "u": 0.01969885767514105
+        }
+      },
+      "named_lin_check_vs_7113": {
+        "analytic_blur_rel_diff_pct": 5.878601277930273,
+        "linear_2_p0_d25": 0.00018889351786232066,
+        "prior_7113_blur_named": 0.063734
+      },
+      "named_two_sided_pval": 0.8984895034373948,
+      "scan_pos_r2_10_corr": {
+        "best_by_abs_R": {
+          "R_m": -5.371122532948913e-05,
+          "pull_ln": -0.006781899021878819,
+          "sigma_ln": 0.007920004066077142,
+          "tuple": "11*sqrt(u)+(9)*sqrt(d)=sqrt(c) [r=10]"
+        },
+        "best_by_abs_pull_ln": {
+          "R_m": -5.371122532948913e-05,
+          "pull_ln": -0.006781899021878819,
+          "sigma_ln": 0.007920004066077142,
+          "tuple": "11*sqrt(u)+(9)*sqrt(d)=sqrt(c) [r=10]"
+        }
+      },
+      "scan_pos_r2_10_diag": {
+        "best_by_abs_R": {
+          "R_m": -5.371122532948913e-05,
+          "pull_ln": -0.005144305267210502,
+          "sigma_ln": 0.010441189828171007,
+          "tuple": "11*sqrt(u)+(9)*sqrt(d)=sqrt(c) [r=10]"
+        },
+        "best_by_abs_pull_ln": {
+          "R_m": -5.371122532948913e-05,
+          "pull_ln": -0.005144305267210502,
+          "sigma_ln": 0.010441189828171007,
+          "tuple": "11*sqrt(u)+(9)*sqrt(d)=sqrt(c) [r=10]"
+        }
+      },
+      "scan_pos_r2_6_diag": {
+        "best_by_abs_R": {
+          "R_m": 0.00035963371301006575,
+          "pull_ln": 0.12756970964062123,
+          "sigma_ln": 0.0028186084401982557,
+          "tuple": "3*sqrt(s)+(1)*sqrt(c)=sqrt(b) [r=2]"
+        },
+        "best_by_abs_pull_ln": {
+          "R_m": 0.00035963371301006575,
+          "pull_ln": 0.12756970964062123,
+          "sigma_ln": 0.0028186084401982557,
+          "tuple": "3*sqrt(s)+(1)*sqrt(c)=sqrt(b) [r=2]"
+        }
+      },
+      "scan_signed_r2_6_diag": {
+        "best_by_abs_R": {
+          "R_m": 0.00035963371301006575,
+          "pull_ln": 0.12756970964062123,
+          "sigma_ln": 0.0028186084401982557,
+          "tuple": "3*sqrt(s)+(1)*sqrt(c)=sqrt(b) [r=2]"
+        },
+        "best_by_abs_pull_ln": {
+          "R_m": -0.0006517488984670861,
+          "pull_ln": -0.12754812209710684,
+          "sigma_ln": 0.005111493359437704,
+          "tuple": "-3*sqrt(s)+(1)*sqrt(b)=sqrt(c) [r=2]"
+        }
+      },
+      "scb2_corr": {
+        "R_ln": 0.00035956906030669574,
+        "R_m": 0.00035963371301006575,
+        "R_sqrt": 0.0001798006923605655,
+        "R_sym": 0.00035956906224373383,
+        "abs_R_m": 0.00035963371301006575,
+        "abs_pull_R_ln": 0.09861930308847272,
+        "pred_mev": 4184.504347821521,
+        "pull_R_ln": 0.09861930308847272,
+        "pull_R_m": 0.09860157498829203,
+        "sigma_R_ln": 0.0036460312438440314,
+        "sigma_R_m": 0.003647342479598006,
+        "valid": true
+      },
+      "scb2_diag": {
+        "R_ln": 0.00035956906030669574,
+        "R_m": 0.00035963371301006575,
+        "R_sqrt": 0.0001798006923605655,
+        "R_sym": 0.00035956906224373383,
+        "abs_R_m": 0.00035963371301006575,
+        "abs_pull_R_ln": 0.12756970964062123,
+        "pred_mev": 4184.504347821521,
+        "pull_R_ln": 0.12756970964062123,
+        "pull_R_m": 0.1275467773289773,
+        "sigma_R_ln": 0.0028186084401982557,
+        "sigma_R_m": 0.0028196221068171254,
+        "valid": true
+      },
+      "source": "PDG 2025 quark summary (rpp2025-sum-quarks.pdf, Created 5/30/2025, CL=90% for u,d,s,c,b; Phys. Rev. D 110, 030001 (2024) and 2025 update)"
+    },
+    "2026": {
+      "bayes_L4_diag": {
+        "BF10_lee_adjusted_approx": 4.55379899517259,
+        "BF10_named_scb2": 258.0518317079162,
+        "E_abs_R_obs": 0.003514441636525413,
+        "effective_trial_factor_scb2": 56.66737420370834,
+        "lik_at_0": 67.76939496876304,
+        "ln_BF10_lee_adjusted_approx": 1.515961828584999,
+        "ln_BF10_named_scb2": 5.553160462836996,
+        "note": "BF10_lee_adjusted_approx = lik(0)/((1/2)*S(n,L,r_max)); exact ratio between BF10_named and BF10_lee is the effective trial factor S_family / (2*p0_scb2).",
+        "p0_scb2_at_0": 0.2626193138030885,
+        "p0_union_at_0": 14.881946928400724,
+        "p_blur_analytic_S_times_E_abs_R": 0.10460346783546598
+      },
+      "bayes_L6_diag": {
+        "BF10_lee_adjusted_approx": 4.912482389598124,
+        "BF10_named_scb2": 266.83545169193866,
+        "E_abs_R_obs": 0.003514441636525413,
+        "effective_trial_factor_scb2": 54.317843918778436,
+        "lik_at_0": 67.76939496876304,
+        "ln_BF10_lee_adjusted_approx": 1.5917793923743229,
+        "ln_BF10_named_scb2": 5.586632182620115,
+        "note": "BF10_lee_adjusted_approx = lik(0)/((1/2)*S(n,L,r_max)); exact ratio between BF10_named and BF10_lee is the effective trial factor S_family / (2*p0_scb2).",
+        "p0_scb2_at_0": 0.253974479549302,
+        "p0_union_at_0": 13.795346139511974,
+        "p_blur_analytic_S_times_E_abs_R": 0.096965877725962
+      },
+      "correlation_info": {
+        "note": "Ratio-implied correlations from PDG CL=90% m_u/m_d and m_s/((m_u+m_d)/2); diagnostic sensitivity check alongside independent diagonal covariance.",
+        "raw_cov_psd": false,
+        "rho_s_mud_raw": 1.405318484196709,
+        "rho_s_mud_used": 0.95,
+        "rho_ud_raw": -0.6229078282050217,
+        "rho_ud_used": -0.6229078282050217,
+        "sig_ln_1sigma": {
+          "b": 0.0008714141764047961,
+          "c": 0.0021492654921871275,
+          "d": 0.009054341502252353,
+          "s": 0.00458090156531139,
+          "u": 0.01969885767514105
+        }
+      },
+      "named_two_sided_pval": 0.1931789238746584,
+      "scan_pos_r2_10_corr": {
+        "best_by_abs_R": {
+          "R_m": 2.4845321828559364e-05,
+          "pull_ln": 0.0031880847154114474,
+          "sigma_ln": 0.007793084377137293,
+          "tuple": "11*sqrt(u)+(9)*sqrt(d)=sqrt(c) [r=10]"
+        },
+        "best_by_abs_pull_ln": {
+          "R_m": 2.4845321828559364e-05,
+          "pull_ln": 0.0031880847154114474,
+          "sigma_ln": 0.007793084377137293,
+          "tuple": "11*sqrt(u)+(9)*sqrt(d)=sqrt(c) [r=10]"
+        }
+      },
+      "scan_pos_r2_10_diag": {
+        "best_by_abs_R": {
+          "R_m": 2.4845321828559364e-05,
+          "pull_ln": 0.0023817797334403893,
+          "sigma_ln": 0.010431280793868994,
+          "tuple": "11*sqrt(u)+(9)*sqrt(d)=sqrt(c) [r=10]"
+        },
+        "best_by_abs_pull_ln": {
+          "R_m": 2.4845321828559364e-05,
+          "pull_ln": 0.0023817797334403893,
+          "sigma_ln": 0.010431280793868994,
+          "tuple": "11*sqrt(u)+(9)*sqrt(d)=sqrt(c) [r=10]"
+        }
+      },
+      "scan_pos_r2_6_diag": {
+        "best_by_abs_R": {
+          "R_m": -0.0032797685948442457,
+          "pull_ln": -1.3012323832730328,
+          "sigma_ln": 0.0025246519123898045,
+          "tuple": "3*sqrt(s)+(1)*sqrt(c)=sqrt(b) [r=2]"
+        },
+        "best_by_abs_pull_ln": {
+          "R_m": -0.0032797685948442457,
+          "pull_ln": -1.3012323832730328,
+          "sigma_ln": 0.0025246519123898045,
+          "tuple": "3*sqrt(s)+(1)*sqrt(c)=sqrt(b) [r=2]"
+        }
+      },
+      "scan_signed_r2_6_diag": {
+        "best_by_abs_R": {
+          "R_m": -0.0032797685948442457,
+          "pull_ln": -1.3012323832730328,
+          "sigma_ln": 0.0025246519123898045,
+          "tuple": "3*sqrt(s)+(1)*sqrt(c)=sqrt(b) [r=2]"
+        },
+        "best_by_abs_pull_ln": {
+          "R_m": -0.0035426772391867756,
+          "pull_ln": -0.6288098740941421,
+          "sigma_ln": 0.005643943466480184,
+          "tuple": "4*sqrt(s)+(-2)*sqrt(u)=sqrt(c) [r=3]"
+        }
+      },
+      "scb2_corr": {
+        "R_ln": -0.0032851588248938054,
+        "R_m": -0.0032797685948442457,
+        "R_sqrt": -0.0016412311172121496,
+        "R_sym": -0.00328516030215715,
+        "abs_R_m": 0.0032797685948442457,
+        "abs_pull_R_ln": 0.9842299336907958,
+        "pred_mev": 4172.270888661982,
+        "pull_R_ln": -0.9842299336907958,
+        "pull_R_m": -0.9858483813175318,
+        "sigma_R_ln": 0.003337796090568676,
+        "sigma_R_m": 0.003326848891774835,
+        "valid": true
+      },
+      "scb2_diag": {
+        "R_ln": -0.0032851588248938054,
+        "R_m": -0.0032797685948442457,
+        "R_sqrt": -0.0016412311172121496,
+        "R_sym": -0.00328516030215715,
+        "abs_R_m": 0.0032797685948442457,
+        "abs_pull_R_ln": 1.3012323832730328,
+        "pred_mev": 4172.270888661982,
+        "pull_R_ln": -1.3012323832730328,
+        "pull_R_m": -1.3033721032616772,
+        "sigma_R_ln": 0.0025246519123898045,
+        "sigma_R_m": 0.002516371638334635,
+        "valid": true
+      },
+      "source": "PDG 2026 quark summary (rpp2026-sum-quarks.pdf, Created 6/1/2026, CL=90% for u,d,s,c,b; F. Takahashi et al., Int. J. Mod. Phys. A 41, 2630011 (2026))"
+    }
+  },
+  "pull_shift_2025_to_2026": {
+    "BF10_lee_ratio_2025_to_2026": 2.071609283217055,
+    "delta_z_ln": -1.428802092913654,
+    "z_ln_2025": 0.12756970964062123,
+    "z_ln_2026": -1.3012323832730328
+  },
+  "sympy_metrics": {
+    "Rln_series_order4": "-x**4/4 + x**3/3 - x**2/2 + x",
+    "Rm_from_Rsqrt_exact": "R_m = 2*R_sqrt + R_sqrt^2",
+    "Rsqrt_series_order4": "-5*x**4/128 + x**3/16 - x**2/8 + x/2",
+    "Rsym_series_order4": "-5*x**4/16 + 3*x**3/8 - x**2/2 + x",
+    "verified": true
+  },
+  "theorem": "Theorem 4: Residual-metric geometry, correlated pull-based LEE, exact Bayes factors, and PDG 2022->2026 trajectory"
+}
